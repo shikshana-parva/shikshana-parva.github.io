@@ -1,4 +1,5 @@
+
 User-agent: *
 Allow: /
 
-Sitemap: https://shikshana-parva.github.io/sitemap.xml
+Sitemap: https://shikshanaparva.in/sitemap.xml
