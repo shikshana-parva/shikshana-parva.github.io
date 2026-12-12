@@ -1869,8 +1869,36 @@ function knItemHtml(k,q,n){const t=knStrip(k,q),e=esc(t),ln='<span class="ln"></
  else h=`<div>${n}. ${e}</div>${img}${wl}`;
  if(ST.showAns)h+=`<div class="ans"><b>${T('ans')}</b> ${esc(q.a)}</div>`;
  return `<div class="pq">${h}</div>`}
+/* ತರಗತಿ 9–10: ಲಭ್ಯವಿರುವ ಎಲ್ಲಾ ಪ್ರಶ್ನೆ ಪ್ರಕಾರಗಳಿಗೂ ವಿಭಾಗ ಸೇರಿಸಿ, ಅಂಕಗಳನ್ನು ಗರಿಷ್ಠಕ್ಕೆ ಸರಿಹೊಂದಿಸುವುದು.
+   tpl: [kind,count,marks][]; avail: kind->ಲಭ್ಯ ಪ್ರಶ್ನೆ ಸಂಖ್ಯೆ; mOf: kind->ಪ್ರತಿ ಪ್ರಶ್ನೆಯ ಅಂಕ; fillable: ಸೇರಿಸಬಹುದಾದ ಪ್ರಕಾರಗಳು.
+   'sent' (ಒಂದು ವಾಕ್ಯ) ಉಳಿದ ಅಂಕಗಳನ್ನು ತುಂಬುವ ವಿಭಾಗ. */
+function srFit(tpl,avail,max,mOf,ord,fillable){
+ const hasSent=tpl.some(t=>t[0]==='sent'),sentN=hasSent?(tpl.find(t=>t[0]==='sent')[1]||0):0;
+ const rows=[];
+ tpl.forEach(([k,n,m])=>{if(k==='sent')return;const a=avail[k]||0;if(!a)return;rows.push({k,n:k==='match'?n:Math.min(n,a),m,base:true})});
+ Object.keys(mOf).forEach(k=>{if(fillable.includes(k)&&!rows.some(r=>r.k===k)&&(avail[k]||0)>0)rows.push({k,n:1,m:mOf[k],base:false})});
+ const ns=()=>rows.reduce((a,r)=>a+r.n*r.m,0),cap=max-sentN;
+ let g=0;
+ while(ns()>cap&&g++<1000){
+  const c=rows.filter(r=>r.n>1&&r.k!=='match').sort((a,b)=>b.n*b.m-a.n*a.m)[0];
+  if(c){c.n--;continue}
+  const d=rows.filter(r=>!r.base).sort((a,b)=>b.m-a.m)[0];
+  if(d){rows.splice(rows.indexOf(d),1);continue}
+  break;
+ }
+ g=0;let p=0;
+ while(g++<1000){
+  let added=false;
+  for(let i=0;i<rows.length;i++){const r=rows[(p+i)%rows.length];if(!fillable.includes(r.k)||r.n>=(avail[r.k]||0)||r.m>cap-ns())continue;r.n++;p=(p+i+1)%rows.length;added=true;break}
+  if(!added)break;
+ }
+ const out=rows.filter(r=>r.n>0).map(r=>[r.k,r.n,r.m]);
+ if(hasSent)out.push(['sent',Math.max(0,Math.min(max-ns(),sentN+(avail.sent||0))),1]);
+ out.sort((a,b)=>ord.indexOf(a[0])-ord.indexOf(b[0]));
+ return out;
+}
 function buildPaperKN(){
- const P=ST.ptype,max=getExamMaxMarks(ST.cls,P),tpl=(isSeniorCls(ST.cls)?KN_TPL9:KN_TPL)[P],ls=parseSel(ST.sel[P]);
+ const P=ST.ptype,max=getExamMaxMarks(ST.cls,P);let tpl=(isSeniorCls(ST.cls)?KN_TPL9:KN_TPL)[P];const ls=parseSel(ST.sel[P]);
  const r=rng(ST.seed[P]*7919+ls.length*31+P.length+(ls[0]||0));
  const by={};['blank','odd','match','anto','own','correct','poem','who','sent','short','long','oneo','lango'].forEach(k=>by[k]=[]);
  allQ().filter(q=>ls.includes(q.ch)).forEach(q=>{const k=knKind(q);if(by[k])by[k].push(q)});
@@ -1878,7 +1906,8 @@ function buildPaperKN(){
  /* ಅಭ್ಯಾಸ ಉತ್ತರಗಳ ಚಿತ್ರಗಳನ್ನು ಬಳಸಿದ ಚಿತ್ರಾಧಾರಿತ ಪ್ರಶ್ನೆಗಳು – ಗರಿಷ್ಠ 3 */
  const iqs=[];lessons().filter(l=>ls.includes(l.n)).forEach(l=>(l.iq||[]).forEach((x,i)=>iqs.push(Object.assign({id:l.n+'-iq'+i,ch:l.n,t:'one'},x))));
  const imgs=[],seen=new Set();shuffle(iqs,r).forEach(x=>{if(imgs.length<KN_MAXIMG[P]&&!seen.has(x.img)){seen.add(x.img);imgs.push(x)}});
- const sec={};let deficit=0;
+ if(isSeniorCls(ST.cls))tpl=srFit(tpl,{sent:by.sent.length+by.oneo.length+by.lango.length+imgs.length,blank:by.blank.length,odd:by.odd.length,match:knMatchCands(by.match).length?1:0,anto:by.anto.length,own:by.own.length,correct:by.correct.length,poem:by.poem.length,who:by.who.length,short:by.short.length,long:by.long.length},max,{blank:1,odd:1,match:1,anto:1,own:1,correct:1,poem:2,who:2,short:2,long:4},['blank','odd','match','anto','own','correct','poem','who','sent','short','long'],['blank','odd','anto','own','correct','poem','who','short','long']);
+  const sec={};let deficit=0;
  tpl.forEach(([k,n,m])=>{
   if(k==='sent')return;
   if(k==='match'){const c=knMatchCands(by.match);
@@ -1955,7 +1984,7 @@ function enItemHtml(k,q,n){const t=q.keep?q.q:enStrip(k,q),e=esc(t),ln='<span cl
  if(ST.showAns)h+=`<div class="ans"><b>${T('ans')}</b> ${k==='mcq'?'('+T('optL')[q.a]+') '+esc(q.o[q.a]):esc(q.a)}</div>`;
  return `<div class="pq">${h}</div>`}
 function buildPaperEN(){
- const P=ST.ptype,max=getExamMaxMarks(ST.cls,P),tpl=(isSeniorCls(ST.cls)?EN_TPL9:EN_TPL)[P],ls=parseSel(ST.sel[P]);
+ const P=ST.ptype,max=getExamMaxMarks(ST.cls,P);let tpl=(isSeniorCls(ST.cls)?EN_TPL9:EN_TPL)[P];const ls=parseSel(ST.sel[P]);
  const r=rng(ST.seed[P]*7919+ls.length*31+P.length+(ls[0]||0));
  const by={};['mcq','blank','word','odd','yn','short','long','mean','own','jumble','pic'].forEach(k=>by[k]=[]);
  const seen=new Set();
@@ -1988,6 +2017,7 @@ function buildPaperEN(){
   if(sh.join(' ')===w.join(' '))return;
   sh=sh.map(x=>FW.includes(x.toLowerCase())&&x!=='I'?x.toLowerCase():x);
   by.jumble.push({id:'j'+q.id,src:q.id,ch:q.ch,lv:q.lv||'e',q:sh.join(' / '),a:t})});
+ if(isSeniorCls(ST.cls))tpl=srFit(tpl,{mcq:by.mcq.length,pic:by.pic.length,mean:by.mean.length,own:by.own.length,jumble:by.jumble.length,blank:by.blank.length,word:by.word.length,odd:by.odd.length,yn:by.yn.length,short:by.short.length,long:by.long.length},max,{mcq:1,pic:1,mean:1,own:1,jumble:1,blank:1,word:1,odd:1,yn:1,short:2,long:4},EN_ORDER,['mcq','pic','mean','own','jumble','blank','word','odd','yn','short','long']);
  let imgN=0;const used=new Set(),sec=[];
  const take=(k,n)=>{const o=[];for(const q of by[k]){if(o.length>=n)break;if(used.has(q.id)||(q.src&&used.has(q.src)))continue;if(q.img&&imgN>=EN_MAXIMG[P])continue;o.push(q);used.add(q.id);if(q.src)used.add(q.src);if(q.img)imgN++}return o};
  tpl.slice().sort((a,b)=>(b[0]==='pic')-(a[0]==='pic')).forEach(([k,n,m])=>{const its=take(k,n);if(its.length)sec.push({k,m,items:its})});
