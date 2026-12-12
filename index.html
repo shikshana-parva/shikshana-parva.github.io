@@ -1561,6 +1561,11 @@ function vQb(){const list=fq();
  <div class="cnt">${list.length} ${T('qs')}</div><div class="qwrap">`+list.map(q=>`<div class="card glass neu"><div class="meta"><span class="tag">${T('types')[q.t]}</span><span>${markTxt(q.mk)}</span><span><i class="dot ${q.lv}"></i>${T('lv')[q.lv]}</span></div>${qHtml(q,true)}</div>`).join('')+'</div>'}
 /* ===== ಪ್ರಶ್ನೆ ಪತ್ರಿಕೆಗಳು ===== */
 const PT={unit:{max:20},fa3:{max:15},fa4:{max:15},sa2:{max:40},supp:{max:100}};
+/* ತರಗತಿವಾರು ಪರೀಕ್ಷಾ ಗರಿಷ್ಠ ಅಂಕ: ತರಗತಿ 1–8 → 20/15/15/40; ತರಗತಿ 9–10 → 20/20/20/80.
+   ಕೀಗಳು fa3/fa4/sa2 ಅಂತೆಯೇ ಉಳಿಯುತ್ತವೆ (ಸೆಮಿಸ್ಟರ್ 1 ರಲ್ಲಿ FA1/FA2/SA1 ಎಂದು ತೋರಿಸುವುದನ್ನು examName/examTabName ನೋಡಿಕೊಳ್ಳುತ್ತವೆ) */
+const EXAM_MAX_JR={unit:20,fa3:15,fa4:15,sa2:40},EXAM_MAX_SR={unit:20,fa3:20,fa4:20,sa2:80};
+function isSeniorCls(c){c=Number(c);return c===9||c===10}
+function getExamMaxMarks(classNumber,examType){const t=isSeniorCls(classNumber)?EXAM_MAX_SR:EXAM_MAX_JR;return t[examType]!==undefined?t[examType]:(PT[examType]?PT[examType].max:undefined)}
 /* ===== ಪೂರ್ವ ಸಿದ್ಧತಾ ಪರೀಕ್ಷೆ (ಕನ್ನಡ, ಬ್ಲೂಪ್ರಿಂಟ್ 100 ಅಂಕ) – ಸ್ವಯಂ ಉತ್ಪತ್ತಿ ===== */
 const KN_SUPP_ROWS=[{"sl": 1, "name": "ಗದ್ಯ – ನಮ್ಮ ಭಾಷೆ", "src": [[1, 1]], "c": [[1, 1], [2, 1]]}, {"sl": 2, "name": "ಗದ್ಯ – ವ್ಯಾಘ್ರಗೀತೆ", "src": [[1, 2]], "c": [[1, 1], [3, 1]]}, {"sl": 3, "name": "ಗದ್ಯ – ಭಾಗ್ಯಶಿಲ್ಪಿಗಳು", "src": [[1, 3]], "c": [[2, 1], [3, 1]]}, {"sl": 4, "name": "ಗದ್ಯ – ಎದೆಗೆ ಬಿದ್ದ ಅಕ್ಷರ", "src": [[1, 4]], "c": [[3, 1]]}, {"sl": 5, "name": "ಗದ್ಯ – ಯುದ್ಧ", "src": [[2, 1]], "c": [[3, 1]]}, {"sl": 6, "name": "ಗದ್ಯ – ಶಬರಿ", "src": {"ovr": "LBA41"}, "c": [[4, 1]]}, {"sl": 7, "name": "ಗದ್ಯ – ಲಂಡನ್ ನಗರ", "src": [[2, 3]], "c": [[1, 1], [2, 1]]}, {"sl": 8, "name": "ಗದ್ಯ – ಅಗ್ನಿಭೂತಿ ವಾಯುಭೂತಿಯರ ಕತೆ", "src": [[2, 4]], "c": [[1, 1], [2, 1]]}, {"sl": 9, "name": "ಪದ್ಯ – ಸಂಕಲ್ಪಗೀತೆ", "src": [[1, 5]], "c": [[4, 1]]}, {"sl": 10, "name": "ಪದ್ಯ – ಹಕ್ಕಿ ಹಾರುತಿದೆ ನೋಡಿದಿರಾ", "src": [[1, 6]], "c": [[2, 1], [3, 1]]}, {"sl": 11, "name": "ಪದ್ಯ – ಕೌರವೇಂದ್ರನ ಕೊಂದೆ ನೀನು", "src": [[1, 7]], "c": [[4, 1]]}, {"sl": 12, "name": "ಪದ್ಯ – ಭಲಮನೆ ಮೆರೆವೆಂ", "src": [[1, 8]], "c": [[3, 1]]}, {"sl": 13, "name": "ಪದ್ಯ – ಹಸುರು", "src": [[2, 5]], "c": [[3, 1]]}, {"sl": 14, "name": "ಪದ್ಯ – ಹಲಗಲಿ ಬೇಡರು", "src": [[2, 6]], "c": [[1, 1], [2, 1]]}, {"sl": 15, "name": "ಪದ್ಯ – ವೀರಲವ", "src": [[2, 7]], "c": [[4, 1]]}, {"sl": 16, "name": "ಪದ್ಯ – ಕೆಮ್ಮನೆ ಮೀಸೆವೊತ್ತನೇ", "src": [[2, 8]], "c": [[1, 1], [3, 1]]}, {"sl": 17, "name": "ಪೂ.ಅ. – ವಸಂತ ಮುಖ ತೋರಲಿಲ್ಲ", "src": [[1, 9]], "c": [[1, 1]]}, {"sl": 18, "name": "ಪೂ.ಅ. – ಭಗತ್‌ಸಿಂಗ್", "src": [[1, 10]], "c": [[2, 1]]}, {"sl": 19, "name": "ಪೂ.ಅ. – ಉದಾತ್ತ ಚಿಂತನೆಗಳು", "src": [[1, 11]], "c": [[2, 1]]}, {"sl": 20, "name": "ಪೂ.ಅ. – ವಚನಗಳು", "src": [[2, 9]], "c": [[2, 1]]}, {"sl": 21, "name": "ಪೂ.ಅ. – ನಾನು ಪ್ರಾಸ ಬಿಟ್ಟ ಕತೆ / ಶುಕನಾಸನ ಉಪದೇಶ", "src": [[2, 10], [2, 11]], "c": [[2, 1]]}, {"sl": 22, "name": "ಅಪಠಿತ ಗದ್ಯ", "src": {"id": "1-1-36"}, "c": [[4, 1]]}, {"sl": 23, "name": "ವ್ಯಾಕರಣ", "src": "gram", "c": [[1, 10]]}, {"sl": 24, "name": "ಛಂದಸ್ಸು", "src": {"ovr": "CHH"}, "c": [[3, 1]]}, {"sl": 25, "name": "ಅಲಂಕಾರ", "src": {"kw": "ಅಲಂಕಾರ"}, "c": [[3, 1]]}, {"sl": 26, "name": "ಗಾದೆ", "src": {"kw": "ಗಾದೆ"}, "c": [[3, 1]]}, {"sl": 27, "name": "ಪತ್ರಲೇಖನ", "src": {"ovr": "LETTERS"}, "c": [[5, 1]]}, {"sl": 28, "name": "ಪ್ರಬಂಧ", "src": [{"kw": "ಪ್ರಬಂಧ"}, {"ovr": "ESSAY"}], "c": [[5, 1]]}];
 const KN_SUPP_OVR={"LBA41": [{"qid": "LBA-41", "q": "ಶ್ರೀರಾಮನ ಆಗಮನದಿಂದ ಶಬರಿಯ ಚಿಂತೆ ಹಿಂಗಿಹೋದ ಸಂದರ್ಭದ ಸ್ವಾರಸ್ಯವನ್ನು ವಿವರಿಸಿ. ಅಥವಾ: ಮತಂಗಾಶ್ರಮದ ಬಳಿ ರಾಮಲಕ್ಷ್ಮಣರು ಸೀತೆಗಾಗಿ ದುಃಖಿಸಿದ ಪರಿ ಹಾಗೂ ಪರಸ್ಪರರು ಸಮಾಧಾನ ಮಾಡಿಕೊಂಡ ಬಗೆಯನ್ನು ಸಂಗ್ರಹಿಸಿ ಬರೆಯಿರಿ. (ಎಂಟು-ಹತ್ತು ವಾಕ್ಯ)", "a": "", "mk": 4}], "CHH": [{"qid": "NEW-CHH", "q": "ಕೆಳಗಿನ ವೃತ್ತದ ಲಕ್ಷಣವನ್ನು ಬರೆದು ಗಣ ವಿಭಾಗ ಮಾಡಿ: ಮತ್ತೇಭವಿಕ್ರೀಡಿತ ವೃತ್ತ", "a": "ಪ್ರತಿ ಪಾದದಲ್ಲಿ 20 ಅಕ್ಷರಗಳು; ಸ, ಭ, ರ, ನ, ಮ, ಯ, ಯ ಗಣಗಳಿಂದ ಕೂಡಿರುತ್ತದೆ; ಕೊನೆಯಲ್ಲಿ ಒಂದು ಲಘು ಮತ್ತು ಒಂದು ಗುರು.", "mk": 3}], "LETTERS": [{"qid": "P1-55-VINANTHI", "q": "ನಿಮ್ಮ ಬೀದಿಗೆ ದಾರಿದೀಪ ಹಾಕಿಸುವಂತೆ ನೀವು ದಕ್ಷಿಣ ಕನ್ನಡ ಜಿಲ್ಲೆ ಬಂಟ್ವಾಳ ತಾಲೂಕಿನ ಚೆನ್ನೆತ್ತೋಡಿ ಗ್ರಾಮದ ರಾಮಚಂದ್ರನೆಂದು ಭಾವಿಸಿಕೊಂಡು ವಾಮದಪದವು ಗ್ರಾಮ ಪಂಚಾಯಿತಿ ಅಧ್ಯಕ್ಷರಿಗೊಂದು ಪತ್ರ ಬರೆಯಿರಿ.", "a": "ದಿನಾಂಕ: ೨.೧೦.೨೦೨೪ (ಇವರಿಂದ) ರಾಮಚಂದ್ರ, ಚೆನ್ನೆತ್ತೋಡಿ ಗ್ರಾಮ, ವಾಮದಪದವು ಅಂಚೆ, ಬಂಟ್ವಾಳ ತಾಲೂಕು, ದಕ್ಷಿಣ ಕನ್ನಡ ಜಿಲ್ಲೆ. (ಇವರಿಗೆ) ಮಾನ್ಯ ಅಧ್ಯಕ್ಷರು, ಗ್ರಾಮ ಪಂಚಾಯಿತಿ ಕಚೇರಿ, ವಾಮದಪದವು, ಬಂಟ್ವಾಳ ತಾಲೂಕು, ದಕ್ಷಿಣ ಕನ್ನಡ ಜಿಲ್ಲೆ. ಮಾನ್ಯರೇ, ವಿಷಯ: ಬೀದಿ ದೀಪ ಅಳವಡಿಸುವಂತೆ ಕೋರಿ ಮನವಿ. ಈ ಮೇಲ್ಕಂಡ ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ವಾಮದಪದವಿನಿಂದ ಚೆನ್ನೆತ್ತೋಡಿ ಗ್ರಾಮಕ್ಕೆ ಹೋಗುವ ರಸ್ತೆಯಲ್ಲಿ ಪ್ರತಿನಿತ್ಯ ನೂರಾರು ಮಂದಿ ಸಂಚರಿಸುತ್ತಾರೆ. ಈ ರಸ್ತೆ ನಿರ್ಮಾಣಗೊಂಡು ಈಗಾಗಲೇ ಹದಿನೈದು ವರ್ಷಗಳಾಗಿವೆ. ಚೆನ್ನೆತ್ತೋಡಿ ಗ್ರಾಮದಲ್ಲಿ ಸುಮಾರು ಎಪ್ಪತ್ತು ಮನೆಗಳಿಗೆ ಹೋಗಲು ಈ ರಸ್ತೆ ಪ್ರಮುಖವಾಗಿದೆ. ಆದರೆ ರಸ್ತೆ ಹೊಂಡಮಯವಾಗಿರುವುದರಿಂದ ಹಾಗೂ ಕಾಡಿನ ಮಧ್ಯೆ ಹಾದು ಹೋಗುವುದರಿಂದ ರಾತ್ರಿ ಹೊತ್ತಿನಲ್ಲಿ ಸಂಚಾರಕ್ಕೆ ತುಂಬಾ ತೊಂದರೆಯಾಗುತ್ತಿದೆ. ಆದುದರಿಂದ ಗ್ರಾಮ ಪಂಚಾಯಿತಿಯ ಮೂಲಕ ದಾರಿದೀಪ ಹಾಕಿಸಬೇಕಾಗಿ ಈ ಮೂಲಕ ಪ್ರಾರ್ಥಿಸಿಕೊಳ್ಳುತ್ತೇನೆ. ವಂದನೆಗಳೊಂದಿಗೆ, ಇಂತಿ ತಮ್ಮ ವಿಶ್ವಾಸಿ, ಸಹಿ (ರಾಮಚಂದ್ರ). (ಊರಿನ ನಾಗರಿಕರಲ್ಲಿ ಐವತ್ತು ಜನರು ಈ ವಿನಂತಿ ಪತ್ರಕ್ಕೆ ಸಹಿ ಹಾಕಿರುತ್ತಾರೆ.)", "mk": 5}, {"qid": "P1-56-VYAVAHARIKA", "q": "ಶಿವಮೊಗ್ಗದ ಅಶೋಕನಗರ ಸರ್ಕಾರಿ ಪ್ರೌಢಶಾಲೆಯ ಪ್ರಮೀಳ ಎಂದು ಭಾವಿಸಿಕೊಂಡು, ಪರಿಷತ್ತು ಪ್ರಕಟಿಸಿದ 'ಕನ್ನಡ ನಿಘಂಟು' ಯ ಹತ್ತು ಪ್ರತಿಗಳನ್ನು ಕಳುಹಿಸಿಕೊಡುವಂತೆ ಬೆಂಗಳೂರಿನ ಕನ್ನಡ ಸಾಹಿತ್ಯ ಪರಿಷತ್ತಿನ ಕಾರ್ಯದರ್ಶಿಗಳಿಗೆ ವ್ಯಾವಹಾರಿಕ ಪತ್ರ ಬರೆಯಿರಿ.", "a": "ಇವರಿಂದ: ಪ್ರಮೀಳ, ಹತ್ತನೆಯ ತರಗತಿ, ಸರಕಾರಿ ಪ್ರೌಢಶಾಲೆ, ಅಶೋಕನಗರ, ಶಿವಮೊಗ್ಗ. ಇವರಿಗೆ: ಮಾನ್ಯ ಕಾರ್ಯದರ್ಶಿಗಳು, ಕನ್ನಡ ಸಾಹಿತ್ಯ ಪರಿಷತ್ತು, ಚಾಮರಾಜಪೇಟೆ, ಬೆಂಗಳೂರು. ವಿಷಯ: ಪರಿಷತ್ತಿನ ಪ್ರಕಟಣೆಯಾದ ಕನ್ನಡ ನಿಘಂಟಿನ ಹತ್ತು ಪ್ರತಿಗಳನ್ನು ಕಳುಹಿಸಿ ಕೊಡುವ ಬಗ್ಗೆ. ಈ ಮೇಲ್ಕಂಡ ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ಪರಿಷತ್ತು ಪ್ರಕಟಿಸಿರುವ ಕನ್ನಡ ನಿಘಂಟಿನ ಹತ್ತು ಪ್ರತಿಗಳು ನನಗೆ ಮತ್ತು ನನ್ನ ಗೆಳತಿಯರಿಗೆ ಬೇಕಾಗಿದೆ. ದಯವಿಟ್ಟು ಹತ್ತು ಪ್ರತಿಗಳನ್ನು ನನ್ನ ವಿಳಾಸಕ್ಕೆ ಕಳುಹಿಸಿಕೊಡಬೇಕಾಗಿ ಈ ಮೂಲಕ ಕೇಳಿಕೊಳ್ಳುತ್ತೇನೆ. ಆ ಬಗ್ಗೆ ಐನೂರು ರೂಪಾಯಿಗಳ ಬ್ಯಾಂಕ್ ಹುಂಡಿಯನ್ನು ಮುಂಗಡರೂಪವಾಗಿ ಈ ಪತ್ರದ ಜೊತೆ ಇರಿಸಿದ್ದೇನೆ. ವಂದನೆಗಳೊಂದಿಗೆ, ಇಂತಿ ತಮ್ಮ ನಂಬುಗೆಯ, ಸಹಿ (ಪ್ರಮೀಳ).", "mk": 5}], "ESSAY": [{"qid": "P1-ESSAY-ALT", "q": "ಕೊಟ್ಟಿರುವ ವಿಷಯಗಳಲ್ಲಿ ಒಂದನ್ನು ಕುರಿತು ಪ್ರಬಂಧ ರಚಿಸಿರಿ: ಅ) ರಾಷ್ಟ್ರೀಯ ಹಬ್ಬಗಳ ಮಹತ್ತ್ವ  ಆ) ಗ್ರಂಥಾಲಯಗಳ ಮಹತ್ತ್ವ", "a": "ಪೀಠಿಕೆ, ವಿಷಯ ನಿರೂಪಣೆ, ಉಪಸಂಹಾರ ಎಂಬ ಮೂರು ವಿಭಾಗಗಳಲ್ಲಿ ಬರೆಯಿರಿ. (ಶಿಕ್ಷಕರ ಮಾದರಿ ಉತ್ತರ ಅಗತ್ಯ.)", "mk": 5}]};
@@ -1672,7 +1677,7 @@ function buildPaperSupp(){
 }
 function tabsHtml(){const ks=['unit','fa3','fa4','sa2'];const sup=!!SUPP_BP[ST.sub]&&Number(ST.cls)===10;if(sup)ks.push('supp');
  return '<div class="tabs nopr tp" style="--tn:'+ks.length+'">'+ks.map(k=>{const P=ST.ptype;if(k==='supp')return '<button class="tb sm '+(P===k?'on':'')+'" data-p="supp" onclick="ST.ptype=\'supp\';render();ensureSupp()">ಪೂರ್ವ ಸಿದ್ಧತಾ ಪರೀಕ್ಷೆ ('+SB().max+')</button>';
-  return '<button class="tb sm '+(P===k?'on':'')+'" data-p="'+k+'" onclick="ST.ptype=\''+k+'\';render()">'+examTabName(k)+' ('+PT[k].max+')</button>'}).join('')+'</div>'}
+  return '<button class="tb sm '+(P===k?'on':'')+'" data-p="'+k+'" onclick="ST.ptype=\''+k+'\';render()">'+examTabName(k)+' ('+getExamMaxMarks(ST.cls,k)+')</button>'}).join('')+'</div>'}
 async function ensureSupp(){ST.suppReady=ST.suppReady||{};const sub=ST.sub;if(ST.suppReady[sub])return;const a=await loadSub(1,10,sub),b=await loadSub(2,10,sub);ST.suppReady[sub]=!!(a&&b);ST.suppErr=!ST.suppReady[sub];render()}
 function vSupp(){const tabs=tabsHtml();
  if(!(ST.suppReady&&ST.suppReady[ST.sub]))return tabs+'<div class="card glass neu">'+(ST.suppErr?'ದತ್ತಾಂಶ ಲೋಡ್ ಆಗಲಿಲ್ಲ.':'ಪೂರ್ವ ಸಿದ್ಧತಾ ಪರೀಕ್ಷೆ ದತ್ತಾಂಶ ಲೋಡ್ ಆಗುತ್ತಿದೆ…')+'</div>';
@@ -1681,6 +1686,9 @@ function vSupp(){const tabs=tabsHtml();
  return tabs+'<div class="card glass neu nopr acard"><div class="pills acts"><button class="btn" data-ic="new" onclick="ST.seed.supp=(ST.seed.supp||1)+1;render()">'+pl(T('newP'))+'</button><button class="btn'+(ST.showAns?'':' on')+'" data-ic="hide" onclick="ST.showAns=!ST.showAns;render()">'+(ST.showAns?T('hideA'):T('showA'))+'</button><button class="btn '+(ST.bpOpen?'on':'')+'" data-ic="bp" onclick="ST.bpOpen=!ST.bpOpen;render()">'+pl(T('bp'))+' '+(ST.bpOpen?'▴':'▾')+'</button><button class="btn" data-ic="edit" onclick="togEdit(this)">'+pl(T('edit'))+'</button><button class="btn" type="button" data-ic="print" onclick="printMode(\'paper\',event)">'+pl(T('printP'))+'</button><button class="btn" type="button" data-ic="print" onclick="printBpMode(event)">'+pl(T('printBp'))+'</button></div></div>'+bpSec+paper}
 const QUOTA_KN={unit:{mcq:6,half:10,lang:2,short:2,long:1},fa3:{mcq:4,half:8,lang:2,short:1,long:1},fa4:{mcq:4,half:8,lang:2,short:1,long:1},sa2:{mcq:10,half:16,lang:4,short:6,long:2}};
 const QUOTA_EN={unit:{mcq:8,half:14,short:1,long:1},fa3:{mcq:5,half:10,short:1,long:1},fa4:{mcq:5,half:10,short:1,long:1},sa2:{mcq:12,half:20,short:6,long:2}};
+/* ತರಗತಿ 9–10 (ಘಟಕ 20 / FA 20 / SA 80): ಅಂಕ = mcq×1 + half×0.5 + lang×1 + short×2 + long×3 */
+const QUOTA_KN9={unit:{mcq:6,half:10,lang:2,short:2,long:1},fa3:{mcq:5,half:8,lang:2,short:3,long:1},fa4:{mcq:5,half:8,lang:2,short:3,long:1},sa2:{mcq:16,half:18,lang:4,short:12,long:9}};
+const QUOTA_EN9={unit:{mcq:8,half:14,short:1,long:1},fa3:{mcq:6,half:8,short:3,long:2},fa4:{mcq:6,half:8,short:3,long:2},sa2:{mcq:16,half:20,short:14,long:8}};
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function lessonNums(){return lessons().filter(l=>l.qb&&l.qb.length).map(l=>l.n)}
@@ -1690,7 +1698,7 @@ function selOpts(p){const H=halves(),L=lessons().filter(l=>H.all.includes(l.n));
  if(p==='unit'){const out=[],seen=new Set(),mkOf=l=>l.qb.reduce((a,q)=>a+(q.mk!==undefined?q.mk:MK[q.t]),0);
  L.forEach(l=>{out.push([String(l.n),lessonLabel(l)]);seen.add(String(l.n))});
  /* ಒಂದೇ ಪಾಠದಲ್ಲಿ ಒಟ್ಟು ಅಂಕ ಸಾಕಾಗದಿದ್ದರೆ ಪಕ್ಕದ ಪಾಠದೊಂದಿಗೆ ಸೇರಿಸುವ ಆಯ್ಕೆ */
- L.forEach((l,i)=>{if(mkOf(l)>=PT.unit.max)return;const nx=L[i+1];if(!nx)return;const k=l.n+'-'+nx.n;if(seen.has(k))return;seen.add(k);out.push([k,T('lessons')(l.n,nx.n)])});
+ L.forEach((l,i)=>{if(mkOf(l)>=getExamMaxMarks(ST.cls,'unit'))return;const nx=L[i+1];if(!nx)return;const k=l.n+'-'+nx.n;if(seen.has(k))return;seen.add(k);out.push([k,T('lessons')(l.n,nx.n)])});
  return {g:[],s:out}}
  const lb=x=>T('lessons')(x[0],x[x.length-1]);
  if(p==='fa3')return {g:[[rr(H.f),lb(H.f)]],s:[]};
@@ -1701,7 +1709,7 @@ function parseSel(v){const p=String(v).split('-').map(Number);const a=p[0],b=p[1
 function objOf(q){if(q.ob){const i=OBJ_K.indexOf(q.ob);if(i>=0)return i}return (q.t==='mcq'||q.t==='one')?0:(q.t==='long'?2:1)}
 /* ಎಚ್ಚರಿಕೆ: ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್ ಸಾಕಷ್ಟಿಲ್ಲದಿದ್ದರೆ ತಿಳಿಸುವುದು */
 function paperWarn(tot,max){return tot!==max?`<div class="chn nopr">ಎಚ್ಚರಿಕೆ: ಈ ಪಾಠ ಆಯ್ಕೆಗೆ ಸಾಕಷ್ಟು ಪ್ರಶ್ನೆಗಳಿಲ್ಲ – ${fmt(tot)} / ${max} ಅಂಕ ಮಾತ್ರ ತುಂಬಿದೆ.</div>`:''}
-function buildPaper(){const P=ST.ptype,EN=ST.sub==='en',max=PT[P].max,quota=(EN?QUOTA_EN:QUOTA_KN)[P],ls=parseSel(ST.sel[P]);
+function buildPaper(){const P=ST.ptype,EN=ST.sub==='en',max=getExamMaxMarks(ST.cls,P),quota=(isSeniorCls(ST.cls)?(EN?QUOTA_EN9:QUOTA_KN9):(EN?QUOTA_EN:QUOTA_KN))[P],ls=parseSel(ST.sel[P]);
  const pool=allQ().filter(q=>ls.includes(q.ch));
  const r=rng(ST.seed[P]*7919+ls.length*31+P.length);
  const types=['mcq','half','lang','short','long'];
@@ -1719,7 +1727,7 @@ function buildPaper(){const P=ST.ptype,EN=ST.sub==='en',max=PT[P].max,quota=(EN?
   k++;if(!added)break}
  /* ಇನ್ನೂ ಕೊರತೆ ಇದ್ದರೆ: ಹೊಸ ಪ್ರಶ್ನೆ ಇಲ್ಲದಿದ್ದಾಗ ಬಳಸಿದ ಪ್ರಶ್ನೆಯನ್ನೇ (ಚಿತ್ರವಲ್ಲದ) ಮರುಬಳಕೆ ಮಾಡಿ ಒಟ್ಟು ಅಂಕ ನಿಖರವಾಗಿ ತುಂಬುವುದು */
  guard=0;
- while(tot<max-1e-9&&guard++<200){const d=max-tot;let add=null;
+ while(!isSeniorCls(ST.cls)&&tot<max-1e-9&&guard++<200){const d=max-tot;let add=null;
   for(const t of types){const m=MKt(t);if(m>d+1e-9)continue;
    const fresh=by[t].find(q=>!used.has(q.id)&&!(q.img&&imgN>=3));
    const nonImg=by[t].filter(q=>!q.img);
@@ -1762,6 +1770,12 @@ const HI_TPL6={
  fa3:[['mcq',3,1],['one',10,1],['match',1,2]],
  fa4:[['mcq',3,1],['one',10,1],['match',1,2]],
  sa2:[['mcq',8,1],['one',24,1],['match',4,2]]};
+/* ತರಗತಿ 9–10: ಘಟಕ 20 / FA 20 / SA 80 */
+const HI_TPL9={
+ unit:[['mcq',5,1],['ana',3,1],['one',5,1],['two',2,2],['three',1,3]],
+ fa3:[['mcq',4,1],['ana',2,1],['one',5,1],['two',3,2],['three',1,3]],
+ fa4:[['mcq',4,1],['ana',2,1],['one',5,1],['two',3,2],['three',1,3]],
+ sa2:[['mcq',10,1],['ana',4,1],['one',10,1],['two',8,2],['three',6,3],['four',3,4],['essay',2,5]]};
 const HI_ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 function hiKind(q){
  if(q.t!=='mcq'&&/मिलाइए|जोड़|मिलान/.test(q.q)&&q.mk>=2)return 'match';
@@ -1774,7 +1788,7 @@ function hiKind(q){
  return 'essay';}
 function hiStrip(q){return String(q).replace(/^(अनुरूप शब्द लिखिए|एक वाक्य में उत्तर लिखिए|दो-तीन वाक्यों में उत्तर लिखिए|पाँच-छः वाक्यों में उत्तर लिखिए|चार-पाँच वाक्यों में उत्तर लिखिए|निबंध लिखिए|भावार्थ लिखिए):\s*/,'')}
 function buildPaperHI(){
- const P=ST.ptype,max=PT[P].max,tpl=(Number(ST.cls)===6?HI_TPL6:HI_TPL)[P],ls=parseSel(ST.sel[P]);
+ const P=ST.ptype,max=getExamMaxMarks(ST.cls,P),tpl=(Number(ST.cls)===6?HI_TPL6:isSeniorCls(ST.cls)?HI_TPL9:HI_TPL)[P],ls=parseSel(ST.sel[P]);
  const r=rng(ST.seed[P]*7919+ls.length*31+P.length+(ls[0]||0));
  const by={};HI_KINDS.forEach(k=>by[k]=[]);
  allQ().filter(q=>ls.includes(q.ch)).forEach(q=>by[hiKind(q)].push(q));
@@ -1783,7 +1797,9 @@ function buildPaperHI(){
  tpl.forEach(([k,n])=>{for(const q of by[k]){if(pick[k].length>=n)break;if(used.has(q.id))continue;pick[k].push(q);used.add(q.id)}});
  /* ಕೊರತೆ ತುಂಬಲು: ಅದೇ ಅಂಕದ ಬೇರೆ ವಿಧದಿಂದ ಬಳಕೆಯಾಗದ ಪ್ರಶ್ನೆ */
  /* ಕೊರತೆ: ಒಂದು-ವಾಕ್ಯ ವಿಭಾಗಕ್ಕೆ (1 ಅಂಕ) ಬಳಕೆಯಾಗದ ಪ್ರಶ್ನೆಗಳಿಂದ ಒಟ್ಟು ಅಂಕ ನಿಖರವಾಗಿ ತುಂಬುವುದು */
- {let tm0=0;tpl.forEach(([k,,m])=>{tm0+=pick[k].length*m});let g=0;while(tm0<max-1e-9&&g++<500){const f=by.one.find(q=>!used.has(q.id));if(!f)break;pick.one.push(f);used.add(f.id);tm0+=1}}
+ {let tm0=0;tpl.forEach(([k,,m])=>{tm0+=pick[k].length*m});let g=0;while(tm0<max-1e-9&&g++<500){const f=by.one.find(q=>!used.has(q.id));if(!f)break;pick.one.push(f);used.add(f.id);tm0+=1}
+  /* ತರಗತಿ 9–10: ಇನ್ನೂ ಕೊರತೆ ಇದ್ದರೆ ಟೆಂಪ್ಲೇಟ್‌ನಲ್ಲಿರುವ ಇತರ ವಿಧಗಳ ಬಳಕೆಯಾಗದ ಪ್ರಶ್ನೆಗಳಿಂದ ತುಂಬುವುದು (ಪುನರಾವರ್ತನೆ ಇಲ್ಲ) */
+  if(isSeniorCls(ST.cls)){g=0;while(tm0<max-1e-9&&g++<300){const d=max-tm0;let f=null,fk=null;for(const k of ['one','mcq','ana','two','three','four','essay']){if(!tpl.some(x=>x[0]===k))continue;const c=by[k].find(q=>!used.has(q.id)&&q.mk<=d+1e-9);if(c){f=c;fk=k;break}}if(!f)break;pick[fk].push(f);used.add(f.id);tm0+=f.mk}}}
  const secs=tpl.filter(([k])=>pick[k].length);
  const all=[];let n=1,body='';
  secs.forEach(([k,,m],si)=>{const qs=pick[k];all.push(...qs);
@@ -1806,6 +1822,12 @@ const KN_TPL={
  fa3:[['odd',3,1],['own',2,1],['correct',2,1],['poem',1,2],['sent',4,1],['who',1,2]],
  fa4:[['anto',3,1],['own',2,1],['correct',2,1],['poem',1,2],['sent',4,1],['who',1,2]],
  sa2:[['blank',3,1],['odd',3,1],['match',4,1],['anto',2,1],['own',2,1],['poem',1,4],['who',2,2],['sent',4,1],['short',3,2],['long',2,4]]};
+/* ತರಗತಿ 9–10: ಘಟಕ 20 / FA 20 / SA 80 */
+const KN_TPL9={
+ unit:[['own',2,1],['anto',2,1],['poem',1,2],['who',1,2],['sent',4,1],['short',2,2],['long',1,4]],
+ fa3:[['odd',3,1],['own',2,1],['correct',2,1],['poem',1,2],['sent',5,1],['who',1,2],['short',2,2]],
+ fa4:[['anto',3,1],['own',2,1],['correct',2,1],['poem',1,2],['sent',5,1],['who',1,2],['short',2,2]],
+ sa2:[['blank',6,1],['odd',6,1],['match',4,1],['anto',4,1],['own',4,1],['correct',4,1],['poem',2,4],['who',4,2],['sent',8,1],['short',8,2],['long',3,4]]};
 const KN_MAXIMG={unit:1,fa3:2,fa4:2,sa2:3};
 const KN_INS={blank:'ಬಿಟ್ಟ ಸ್ಥಳಗಳನ್ನು ಸೂಕ್ತ ಪದಗಳಿಂದ ತುಂಬಿರಿ:',odd:'ಗುಂಪಿಗೆ ಸೇರದ ಪದ ಗುರುತಿಸಿ ಬರೆಯಿರಿ:',match:'ಹೊಂದಿಸಿ ಬರೆಯಿರಿ:',anto:'ವಿರುದ್ಧಾರ್ಥಕ ಪದ ಬರೆಯಿರಿ:',own:'ಸ್ವಂತ ವಾಕ್ಯ ರಚಿಸಿ:',correct:'ವಾಕ್ಯಗಳನ್ನು ಸರಿಪಡಿಸಿ ಬರೆಯಿರಿ:',poem:'ಪದ್ಯ ಭಾಗ ಪೂರ್ಣಗೊಳಿಸಿ:',who:'ಕೊಟ್ಟಿರುವ ಮಾತನ್ನು ಯಾರು? ಯಾರಿಗೆ ಹೇಳಿದರು?',sent:'ಒಂದು ವಾಕ್ಯದಲ್ಲಿ ಉತ್ತರಿಸಿ:',short:'ಈ ಕೆಳಗಿನ ಪ್ರಶ್ನೆಗಳಿಗೆ ಎರಡು–ಮೂರು ವಾಕ್ಯಗಳಲ್ಲಿ ಉತ್ತರಿಸಿರಿ:',long:'ಈ ಕೆಳಗಿನ ಪ್ರಶ್ನೆಗಳಿಗೆ 5–6 ವಾಕ್ಯಗಳಲ್ಲಿ ಉತ್ತರಿಸಿರಿ:'};
 /* ಬ್ಲೂಪ್ರಿಂಟ್‌ಗಾಗಿ: [ಉದ್ದಿಷ್ಟ(a/g/b/p), ಸ್ವರೂಪ(0 ವ.ಉ,1 ಕಿ.ಉ,2 ವಿ.ಉ), ನಿರ್ದಿಷ್ಟ, ಸಮಯ(ನಿ)] */
@@ -1847,7 +1869,7 @@ function knItemHtml(k,q,n){const t=knStrip(k,q),e=esc(t),ln='<span class="ln"></
  if(ST.showAns)h+=`<div class="ans"><b>${T('ans')}</b> ${esc(q.a)}</div>`;
  return `<div class="pq">${h}</div>`}
 function buildPaperKN(){
- const P=ST.ptype,max=PT[P].max,tpl=KN_TPL[P],ls=parseSel(ST.sel[P]);
+ const P=ST.ptype,max=getExamMaxMarks(ST.cls,P),tpl=(isSeniorCls(ST.cls)?KN_TPL9:KN_TPL)[P],ls=parseSel(ST.sel[P]);
  const r=rng(ST.seed[P]*7919+ls.length*31+P.length+(ls[0]||0));
  const by={};['blank','odd','match','anto','own','correct','poem','who','sent','short','long','oneo','lango'].forEach(k=>by[k]=[]);
  allQ().filter(q=>ls.includes(q.ch)).forEach(q=>{const k=knKind(q);if(by[k])by[k].push(q)});
@@ -1867,7 +1889,7 @@ function buildPaperKN(){
  const sn=tpl.find(t=>t[0]==='sent'),want=sn[1]+deficit;
  let its=imgs.slice(0,want);const rest=[...by.sent,...by.oneo.map(q=>Object.assign({keep:1},q)),...by.lango.map(q=>Object.assign({keep:1},q))];
  while(its.length<want&&rest.length)its.push(rest.shift());
- if(its.length<want){const base=[...imgs,...by.sent,...by.oneo,...by.lango];let i=0;while(its.length<want&&base.length)its.push(base[i++%base.length]);}
+ if(its.length<want&&!isSeniorCls(ST.cls)){const base=[...imgs,...by.sent,...by.oneo,...by.lango];let i=0;while(its.length<want&&base.length)its.push(base[i++%base.length]);}
  its=shuffle(its,r);if(its.length)sec.sent={m:1,items:its,cnt:its.length};
  let body='',n=1,si=0,tot=0;const bp=[];
  tpl.forEach(([k])=>{const s=sec[k];if(!s)return;const m=s.m;
@@ -1894,6 +1916,12 @@ const EN_TPL={
  fa3:[['mcq',2,1],['pic',3,1],['odd',1,1],['mean',2,1],['jumble',2,1],['blank',1,1],['short',2,2]],
  fa4:[['mcq',2,1],['pic',3,1],['mean',2,1],['jumble',2,1],['blank',1,1],['yn',1,1],['short',2,2]],
  sa2:[['mcq',8,1],['pic',4,1],['mean',3,1],['own',2,1],['jumble',3,1],['blank',3,1],['word',3,1],['odd',2,1],['yn',2,1],['short',3,2],['long',1,4]]};
+/* ತರಗತಿ 9–10: ಘಟಕ 20 / FA 20 / SA 80 */
+const EN_TPL9={
+ unit:[['mcq',5,1],['pic',2,1],['mean',2,1],['blank',3,1],['word',2,1],['odd',2,1],['short',2,2]],
+ fa3:[['mcq',4,1],['pic',2,1],['odd',1,1],['mean',2,1],['jumble',2,1],['blank',2,1],['yn',1,1],['short',1,2],['long',1,4]],
+ fa4:[['mcq',4,1],['pic',2,1],['mean',2,1],['jumble',2,1],['blank',2,1],['yn',2,1],['short',1,2],['long',1,4]],
+ sa2:[['mcq',12,1],['pic',5,1],['mean',4,1],['own',4,1],['jumble',4,1],['blank',5,1],['word',5,1],['odd',3,1],['yn',4,1],['short',7,2],['long',5,4]]};
 const EN_MAXIMG={unit:2,fa3:3,fa4:3,sa2:4};
 const EN_ORDER=['mcq','pic','mean','own','jumble','blank','word','odd','yn','short','long'];
 const EN_INS={mcq:'Choose the correct answer:',pic:'Look at the picture and answer:',mean:'Write the meaning of the following words:',own:'Make your own sentence using each word:',jumble:'Rearrange the words to make a meaningful sentence:',blank:'Fill in the blanks with suitable words:',word:'Give one word for each:',odd:'Pick out the odd one out and write:',yn:'Answer “Yes” or “No” in a full sentence:',short:'Answer the following questions in two or three sentences:',long:'Answer the following question in 5–6 sentences:'};
@@ -1926,7 +1954,7 @@ function enItemHtml(k,q,n){const t=q.keep?q.q:enStrip(k,q),e=esc(t),ln='<span cl
  if(ST.showAns)h+=`<div class="ans"><b>${T('ans')}</b> ${k==='mcq'?'('+T('optL')[q.a]+') '+esc(q.o[q.a]):esc(q.a)}</div>`;
  return `<div class="pq">${h}</div>`}
 function buildPaperEN(){
- const P=ST.ptype,max=PT[P].max,tpl=EN_TPL[P],ls=parseSel(ST.sel[P]);
+ const P=ST.ptype,max=getExamMaxMarks(ST.cls,P),tpl=(isSeniorCls(ST.cls)?EN_TPL9:EN_TPL)[P],ls=parseSel(ST.sel[P]);
  const r=rng(ST.seed[P]*7919+ls.length*31+P.length+(ls[0]||0));
  const by={};['mcq','blank','word','odd','yn','short','long','mean','own','jumble','pic'].forEach(k=>by[k]=[]);
  const seen=new Set();
@@ -1971,7 +1999,7 @@ function buildPaperEN(){
   const k=pool[pi++%pool.length];
   if(!by[k].length)continue;
   const fresh=by[k].find(q=>!used.has(q.id)&&!(q.src&&used.has(q.src)));
-  const q=fresh||by[k][guard%by[k].length];
+  const q=fresh||(isSeniorCls(ST.cls)?null:by[k][guard%by[k].length]);if(!q)continue;
   const m=k==='short'?2:1;if(m>miss)continue;
   let s2=sec.find(x=>x.k===k&&x.m===m);if(!s2){s2={k,m,items:[]};sec.push(s2)}
   s2.items.push(q);used.add(q.id);miss-=m;
@@ -2019,7 +2047,7 @@ function printBpMode(ev){if(!ST.bpOpen){ST.bpOpen=true;render()}printMode('bp',e
 /* ===== ಬ್ಲೂಪ್ರಿಂಟ್ (ಮಾದರಿ ಪ್ರಶ್ನೆ ಪತ್ರಿಕೆಯಂತೆ) ===== */
 function formIdx(q){return q.fi!==undefined?q.fi:(q.t==='short'?1:q.t==='long'?2:0)}
 function lessonShort(l){return ST.sub==='en'?l.t.replace(/\s*\(.*$/,''):l.t}
-function bpPaperHtml(qs,ls,opt){const B=T('bt'),max=(opt&&opt.max)||PT[ST.ptype].max;const tq=qs.length,tm=qs.reduce((s,q)=>s+q.mk,0);const pc=m=>fmt(Math.round(m*1000/max)/10)+'%';
+function bpPaperHtml(qs,ls,opt){const B=T('bt'),max=(opt&&opt.max)||getExamMaxMarks(ST.cls,ST.ptype);const tq=qs.length,tm=qs.reduce((s,q)=>s+q.mk,0);const pc=m=>fmt(Math.round(m*1000/max)/10)+'%';
  /* 1. ಉದ್ದಿಷ್ಟವಾರು */
  const o=T('obj').map((n,i)=>{const f=qs.filter(q=>objOf(q)===i);return {n,q:f.length,m:f.reduce((s,q)=>s+q.mk,0),calc:false}});
  if(ST.sub!=='en'&&ST.sub!=='evs')o.filter(x=>x.q===0).forEach(x=>{const big=o.reduce((a,b)=>b.m>a.m?b:a);big.m-=1;x.m=1;x.calc=true});
@@ -2089,7 +2117,7 @@ function evsItemHtml(k,q,n){const t=evsStrip(k,q),e=esc(t),ln='<span class="ln">
  if(ST.showAns)h+=`<div class="ans"><b>${T('ans')}</b> ${ans}</div>`;
  return `<div class="pq">${h}</div>`}
 function buildPaperEVS(){
- const P=ST.ptype,max=PT[P].max,tpl=EVS_TPL[P],ls=parseSel(ST.sel[P]);
+ const P=ST.ptype,max=getExamMaxMarks(ST.cls,P),tpl=EVS_TPL[P],ls=parseSel(ST.sel[P]);
  const r=rng(ST.seed[P]*7919+ls.length*31+P.length+(ls[0]||0));
  const by={};['mcq','blank','tf','one','short','long3','long4','draw','match','pic'].forEach(k=>by[k]=[]);
  const seen=new Set();
@@ -2152,6 +2180,12 @@ const MA_TPL={
  fa3:[['mcq',6,1],['pic',3,1],['short',3,2]],
  fa4:[['mcq',7,1],['tf',1,1],['pic',3,1],['short',2,2]],
  sa2:[['mcq',12,1],['tf',2,1],['pic',3,1],['short',6,2],['long3',1,3],['long4',2,4]]};
+/* ತರಗತಿ 9–10: ಘಟಕ 20 / FA 20 / SA 80 */
+const MA_TPL9={
+ unit:[['mcq',8,1],['tf',2,1],['pic',2,1],['short',4,2]],
+ fa3:[['mcq',7,1],['pic',3,1],['short',5,2]],
+ fa4:[['mcq',7,1],['tf',1,1],['pic',3,1],['short',3,2],['long3',1,3]],
+ sa2:[['mcq',16,1],['tf',2,1],['pic',3,1],['short',12,2],['long3',5,3],['long4',5,4]]};
 const MA_MAXIMG={unit:2,fa3:3,fa4:3,sa2:4};
 const MA_ORDER=['mcq','tf','one','pic','short','long3','long4'];
 const MA_INS={mcq:'ಕೊಟ್ಟಿರುವ ನಾಲ್ಕು ಆಯ್ಕೆಗಳಲ್ಲಿ ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಆರಿಸಿ ಬರೆಯಿರಿ:',tf:'ಸರಿ ಅಥವಾ ತಪ್ಪು ಎಂದು ಬರೆಯಿರಿ:',one:'ಖಾಲಿ ಜಾಗ ತುಂಬಿರಿ:',pic:'ಚಿತ್ರವನ್ನು ನೋಡಿ ಉತ್ತರಿಸಿ:',short:'ಈ ಕೆಳಗಿನ ಸಮಸ್ಯೆಗಳನ್ನು ಬಿಡಿಸಿರಿ:',long3:'ಈ ಕೆಳಗಿನ ಸಮಸ್ಯೆಗಳನ್ನು ಬಿಡಿಸಿರಿ (ಮೂರು ಅಂಕ):',long4:'ಈ ಕೆಳಗಿನ ಸಮಸ್ಯೆಗಳನ್ನು ಬಿಡಿಸಿರಿ (ನಾಲ್ಕು ಅಂಕ):'};
@@ -2167,7 +2201,7 @@ function maKind(q){const t=String(q.q||'');
  if(q.t==='long4')return 'long4';
  return 'skip'}
 function buildPaperMA(){
- const P=ST.ptype,max=PT[P].max,tpl=MA_TPL[P],ls=parseSel(ST.sel[P]);
+ const P=ST.ptype,max=getExamMaxMarks(ST.cls,P),tpl=(isSeniorCls(ST.cls)?MA_TPL9:MA_TPL)[P],ls=parseSel(ST.sel[P]);
  const r=rng(ST.seed[P]*7919+ls.length*31+P.length+(ls[0]||0));
  const KS=['mcq','tf','one','short','long3','long4','pic'];
  const by={};KS.forEach(k=>by[k]=[]);
